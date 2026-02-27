@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System Hack</title>
+
+  <style>
+    body {
+      background-color: #050805;
+      color: #00aaff;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #terminal {
+      width: 60%;
+      margin: auto;
+      border: 2px solid #00aaff;
+      padding: 30px;
+      background-color: #020402;
+    }
+
+    input {
+      background-color: #001a00;
+      color: #00aaff;
+      border: 1px solid #00aaff;
+      padding: 8px;
+      margin: 5px;
+      font-family: monospace;
+    }
+
+    button {
+      background-color: #001a00;
+      color: #00aaff;
+      border: 1px solid #00aaff;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+
+    #users {
+      margin-top: 20px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="terminal">
+
+    <div id="login">
+      <h2>USER LOGIN</h2>
+      <input id="name" placeholder="NAME">
+      <input id="device" placeholder="DEVICE">
+      <br>
+      <button onclick="connect()">CONNECT</button>
+
+      <div id="users">
+CONNECTED USERS:
+      </div>
+    </div>
+
+    <div id="game" style="display:none;">
+      <h2>SYSTEM ACCESS</h2>
+      <p>SECURITY LEVEL : <span id="niveau">1</span>/10</p>
+      <p id="question"></p>
+      <input id="reponse" placeholder="ENTER KEY">
+      <br>
+      <button onclick="verifier()">EXECUTE</button>
+      <p id="message"></p>
+    </div>
+
+  </div>
+
+<script>
+let userList = [];
+
+function connect() {
+  let name = document.getElementById("name").value;
+  let device = document.getElementById("device").value;
+
+  if (name && device) {
+    userList.push(name + " - " + device);
+    document.getElementById("users").textContent =
+      "CONNECTED USERS:\n" + userList.join("\n");
+
+    document.getElementById("login").style.display = "none";
+    document.getElementById("game").style.display = "block";
+  }
+}
+
+let niveau = 1;
+
+let questions = [
+  { q: "AUTH 8+6", r: "14" },
+  { q: "AUTH 7x7", r: "49" },
+  { q: "AUTH 81/9", r: "9" },
+  { q: "AUTH 2^4", r: "16" },
+  { q: "AUTH 5²", r: "25" },
+  { q: "SYS france", r: "paris" },
+  { q: "SYS mars", r: "mars" },
+  { q: "SYS web", r: "html" },
+  { q: "SYS 3²+4²", r: "25" },
+  { q: "SYS windows", r: "gates" }
+];
+
+function afficherQuestion() {
+  document.getElementById("niveau").textContent = niveau;
+  document.getElementById("question").textContent = questions[niveau-1].q;
+  document.getElementById("reponse").value = "";
+  document.getElementById("message").textContent = "";
+}
+
+function verifier() {
+  let rep = document.getElementById("reponse").value.toLowerCase();
+
+  if (rep === questions[niveau-1].r) {
+    document.getElementById("message").textContent = "ACCESS GRANTED";
+    niveau++;
+
+    if (niveau > 10) {
+      document.getElementById("game").innerHTML =
+        "<h2>ROOT ACCESS GRANTED</h2><p>SYSTEM HACKED</p>";
+      return;
+    }
+
+    setTimeout(afficherQuestion, 600);
+
+  } else {
+    document.getElementById("message").textContent = "ACCESS DENIED";
+  }
+}
+
+afficherQuestion();
+</script>
+
+</body>
+</html>
